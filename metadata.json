@@ -1,0 +1,5 @@
+{
+  "name": "Jarvis Ai",
+  "description": "A high-performance, production-ready React starter template pre-configured with Tailwind CSS, TypeScript, and Google Gemini API integration.",
+  "requestFramePermissions": []
+}

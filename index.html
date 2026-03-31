@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jarvis AI React</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              mono: ['"JetBrains Mono"', 'monospace'],
+            },
+            colors: {
+              jarvis: {
+                bg: '#000000',
+                text: 'var(--theme-text)',
+                dim: '#004400', 
+                terminal: 'var(--theme-terminal)',
+                border: 'var(--theme-border)',
+                alert: '#ff0000',
+              }
+            },
+            boxShadow: {
+              'glow': '0 0 20px var(--theme-glow)',
+              'glow-sm': '0 0 10px var(--theme-glow)',
+            },
+            animation: {
+              'blink': 'blink 1s step-end infinite',
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+      :root {
+        --theme-text: #00ff00;
+        --theme-border: #00ff00;
+        --theme-glow: #00ff00;
+        --theme-terminal: #001100;
+      }
+
+      body {
+        background-color: black;
+        color: var(--theme-text);
+        font-family: 'JetBrains Mono', monospace;
+        overflow-x: hidden;
+      }
+      
+      /* Scrollbar styling */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--theme-terminal); 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #004400; 
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #006600; 
+      }
+
+      /* Pulse Animation */
+      .speaking-pulse {
+        background: linear-gradient(270deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #8b00ff);
+        background-size: 1200% 1200%;
+        animation: pulseAnimation 2s linear infinite;
+        filter: drop-shadow(0 0 6px var(--theme-glow));
+      }
+
+      @keyframes pulseAnimation {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+
+      @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0; }
+      }
+
+      .caret-transparent {
+        caret-color: transparent;
+      }
+      
+      /* Custom Block Cursor */
+      .cursor-block {
+        display: inline-block;
+        background-color: var(--theme-text);
+        color: var(--theme-terminal);
+        animation: blink 1s step-end infinite;
+        vertical-align: text-bottom;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0"
+  }
+}
+</script>
+</head>
+  <body class="min-h-screen p-4 flex justify-center items-start">
+    <div id="root" class="w-full max-w-3xl"></div>
+  </body>
+</html>
